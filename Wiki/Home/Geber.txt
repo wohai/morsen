@@ -1,0 +1,19 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2025-11-06T22:05:38+01:00
+
+====== Geber ======
+Angelegt Donnerstag 06 November 2025
+
+Hardware: CYD
+https://github.com/hexeguitar/ESP32_TFT_PIO/tree/main
+
+Anschluss P3: Paddle IO22, IO35
+IO21 nicht nutzbar da für PWM Backlight verwendet
+
+Anschluss CN1: Optokoppler Ausgang
+
+Erklärung Iambic: http://www.dl2lto.de/sc/TM_tab_iambic.htm
+
+Tonausgabe
+https://www.i-programmer.info/programming/148-hardware/16391-esp32-in-micropython-using-hardware-registers.html?start=2

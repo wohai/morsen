@@ -1,0 +1,13 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2025-11-04T20:38:32+01:00
+
+====== Home ======
+Angelegt Dienstag 04 November 2025
+[[https://vimeo.com/871357059|Morsekurs 2023]]
+[[https://vimeo.com/1020762186|Morsekurs 2024]]
+[[https://vimeo.com/1129422991|Morsekurs 2025 Kickoff]]
+[[https://vimeo.com/showcase/9643856?video=726199132|Morserino Video]]
+[[https://vimeo.com/showcase/9643856|ÖVSV HAMRADIO 2022 Vorträge]]
+https://oe1iah.at/diverses/Telegraphie_Lernen.shtml
+[[https://oe6.oevsv.at/aktuelles/Morserino32-Die-CW-Schule-Graz-hat-einen-multimedialen-zweisprachigen-sowie-kostenfreien-Lernkurs-erstellt/|CW-Schule Graz - Kurs]]
