@@ -3,9 +3,9 @@ import time
 import asyncio
 import key
 import paddle
-
-KEY_DIT = 22
-KEY_DAH = 27
+import audio
+from const import *
+import log
 
 driver_time = time.ticks_ms()
 
@@ -19,7 +19,7 @@ def test_driver(state):
 
 
 def test_key():
-    key_dit = key.Key(KEY_DIT, deb_time=3)
+    key_dit = key.Key(PIN_DIT, deb_time=3)
 
     while True:
         delta = key_dit.scan()
@@ -29,7 +29,9 @@ def test_key():
 
 
 def test_paddle():
-    p = paddle.Paddle(200, test_driver, 22, 27)
+    log.enable('PD', 'EIV')
+    a = audio.SineGen(pin_dac=PIN_AUDIO, pin_led=PIN_RED, frequency=800)
+    p = paddle.Paddle(100, a.enable, PIN_DIT, PIN_DAH)
     try:
         asyncio.run(p.run())
     except KeyboardInterrupt:

@@ -1,6 +1,7 @@
 
 import asyncio
 from const import *
+import log
 import key
 
 class Generator:
@@ -70,7 +71,12 @@ class Paddle(Generator):
         # start with a short pause
         next = space
 
+        # debugging text
+        sym = {space:'space', dit:'.', dah:'-'}
+
         while True: # self.active:
+            log.verbose(f'PD {self.key_dit.state} {self.key_dah.state} {sym[next]}')
+
             if next == space:
                 self.driver(False)
                 await asyncio.sleep_ms(self.dit_time)
@@ -84,10 +90,13 @@ class Paddle(Generator):
                 await asyncio.sleep_ms(self.dit_time*3)
                 self.driver(False)
                 await asyncio.sleep_ms(self.dit_time)
-
+            else:
+                log.error('PD invalid next state')
             # get next element
             last = next
+            log.info(f'PD {last}')
             if last == space:
+                log.info('PD last-space')
                 if self.first == dit:
                     next = dit
                 elif self.first == dah:
@@ -95,13 +104,15 @@ class Paddle(Generator):
                 else:
                     next = space
             elif last == dit:
+                log.info('PD last-dit')
                 if self.key_dah.state == True:
-                    retval = dah
+                    next = dah
                 elif self.key_dit.state == True:
                     next = dit
                 else:
                     next = space
             else:
+                log.info('PD last-dah')
                 if self.key_dit.state == True:
                     next = dit
                 elif self.key_dah.state == True:

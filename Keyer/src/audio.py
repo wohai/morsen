@@ -4,6 +4,7 @@
 #------------------------------------------------------------------------------
 
 from machine import Pin, DAC, mem32
+import log
 
 class SineGen:
     '''control sine wave generator over registers.'''
@@ -11,10 +12,18 @@ class SineGen:
     REG1 = 0x3FF48898 # SENS_SAR_DAC_CTRL1_REG
     REG2 = 0x3FF4889C # SENS_SAR_DAC_CTRL2_REG
 
-    def __init__(self, pin, channel=2, frequency=1000, volume=1):
+    def __init__(self, pin_dac, pin_led=None, channel=2, frequency=1000, volume=1):
         # basic DAC init with standard function
-        self.dac = DAC(Pin(pin))
-        self.dac.write(128)
+        try:
+            self.dac = DAC(Pin(pin_dac))
+            self.dac.write(128)
+        except:
+            log.warning('AD DAC failure')
+        if pin_led != None:
+            self.led = Pin(pin_led, Pin.OUT, value=1)
+        else:
+            self.led = None
+
         # channel setting (0, 1)
         self.channel = (channel-1) & 1
         # select channel
@@ -37,6 +46,8 @@ class SineGen:
 
     def enable(self, val):
         self.set_reg(self.REG2, 1 if val else 0, 24+self.channel, 1)
+        if self.led:
+            self.led.value(0 if val else 1)
 
 
     def set_frequency(self, val):
